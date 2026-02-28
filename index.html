@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gender Reveal 💖💙 Elisabetta & Emanuel</title>
+
+    <meta property="og:title" content="Gender Reveal - Elisabetta & Emanuel 🧸">
+    <meta property="og:description" content="Ti aspettiamo il 4 Aprile per scoprire insieme se sarà maschietto o femminuccia! 🎀💙">
+    <meta property="og:type" content="website">
+
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --pink: #ff9ed2;
+            --blue: #8ecbff;
+            --text: #444;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Quicksand', sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #ffd6ec 0%, #d6ecff 100%);
+            background-attachment: fixed;
+            color: var(--text);
+            overflow-x: hidden;
+            padding-bottom: 50px;
+        }
+
+        .container {
+            padding: 40px 20px;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        h1 { font-size: 30px; color: #555; text-shadow: 1px 1px 2px white; margin-bottom: 5px; }
+        h2 { color: #666; font-size: 22px; margin-top: 10px; }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 25px;
+            margin: 20px auto;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        button {
+            background: linear-gradient(45deg, var(--pink), var(--blue));
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .reveal {
+            margin-top: 25px;
+            font-size: 22px;
+            display: none;
+            font-weight: bold;
+            color: #555;
+            padding: 15px;
+            border: 2px dashed var(--pink);
+            border-radius: 15px;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+
+        .teddy {
+            font-size: 50px;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {transform: translateY(0);}
+            50% {transform: translateY(-15px);}
+        }
+
+        .balloon {
+            position: fixed;
+            bottom: -100px;
+            font-size: 35px;
+            z-index: -1;
+            animation: rise 15s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes rise {
+            0% {transform: translateY(0) rotate(0deg); opacity: 0;}
+            10% {opacity: 0.5;}
+            90% {opacity: 0.5;}
+            100% {transform: translateY(-120vh) rotate(20deg); opacity: 0;}
+        }
+
+        .countdown {
+            font-size: 20px;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #666;
+            background: rgba(255,255,255,0.9);
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 15px;
+            border: 1px solid #eee;
+        }
+
+        .photos img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin: 10px;
+            border: 4px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .icon-box { font-size: 40px; margin-bottom: 5px; }
+        
+        strong { color: #333; }
+        .venue-name { color: #d4a373; font-weight: bold; }
+    </style>
+</head>
+
+<body>
+
+    <div class="balloon" style="left:10%; animation-delay:0s;">🎈</div>
+    <div class="balloon" style="left:30%; animation-delay:4s;">☁️</div>
+    <div class="balloon" style="left:50%; animation-delay:8s;">🧸</div>
+    <div class="balloon" style="left:70%; animation-delay:2s;">🎈</div>
+    <div class="balloon" style="left:90%; animation-delay:6s;">✨</div>
+
+    <div class="container">
+
+        <div class="teddy">🧸</div>
+
+        <h1>Con tanto amore...</h1>
+
+        <div class="card">
+            <p style="font-size: 1.1em; line-height: 1.6;">
+                Mamma <strong>Elisabetta</strong> 🤰🏻💗 <br>
+                e papà <strong>Emanuel</strong> 👨🏻‍🍼💙 <br>
+                ti invitano a festeggiare insieme!
+            </p>
+
+            <h2 style="color: #e07a5f;">📅 Sabato 4 Aprile 2026</h2>
+            <p>🕔 ore 18:00</p>
+            <p>📍 <span class="venue-name">“Vecchio Frantoio”</span> <br> Via Carrozzieri – Cagnano Varano</p>
+
+            <div class="countdown" id="countdown">Calcolo tempo...</div>
+        </div>
+
+        <div class="card">
+            <p>
+                Per passare un po’ di tempo assieme 🤍 <br>
+                tra sorrisi, abbracci e dolci emozioni 🥰 <br>
+                gustando un delizioso aperitivo 🥂🍹
+            </p>
+
+            <h2 style="margin-top: 25px;">🎀 Maschietto o Femminuccia? 💙</h2>
+
+            <button onclick="revealGender()">Scopriamolo insieme ✨</button>
+
+            <div class="reveal" id="result">
+                🎊 In arrivo una dolcissima sorpresa! 🎊<br>
+                <span style="font-size: 14px; font-weight: normal;">(Lo scopriremo solo quel giorno! 😉)</span>
+            </div>
+        </div>
+
+        <div class="card photos">
+            <h2>📸 I Protagonisti</h2>
+            <img src="FOTO_MAMMA.jpg" alt="Mamma Elisabetta">
+            <img src="FOTO_PAPA.jpg" alt="Papà Emanuel">
+        </div>
+
+        <div class="card">
+            <div class="icon-box">📍</div>
+            <h2>Come arrivare</h2>
+            <p>Clicca qui sotto per le indicazioni stradali</p>
+            <button onclick="window.open('https://www.google.com/maps/search/Vecchio+Frantoio+Cagnano+Varano')">
+                Apri Navigatore 🚗💨
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon-box">📩</div>
+            <h2>Conferma Presenza</h2>
+            <p>Facci sapere se ci sarai entro il 20 marzo</p>
+            <button onclick="window.location.href='https://wa.me/393473402769?text=Ciao!+Confermo+con+piacere+la+mia+presenza+per+il+Gender+Reveal!+✨'">
+                Conferma su WhatsApp 💚
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Countdown
+        const targetDate = new Date("April 4, 2026 18:00:00").getTime();
+
+        const timer = setInterval(function() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+            document.getElementById("countdown").innerHTML = 
+                `⏳ Mancano ${days}g : ${hours}h : ${minutes}m`;
+
+            if (diff < 0) {
+                clearInterval(timer);
+                document.getElementById("countdown").innerHTML = "🎉 È oggi il grande giorno!";
+            }
+        }, 1000);
+
+        // Effetto coriandoli misti
+        function revealGender() {
+            const resultDiv = document.getElementById("result");
+            resultDiv.style.display = "block";
+            
+            const duration = 4 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 4,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff9ed2', '#8ecbff']
+                });
+                confetti({
+                    particleCount: 4,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff9ed2', '#8ecbff']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+
+</body>
+</html>
